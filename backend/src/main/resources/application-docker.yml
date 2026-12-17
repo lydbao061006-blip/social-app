@@ -1,0 +1,20 @@
+# Chay: run.bat -Dspring-boot.run.profiles=docker   (can: docker compose up -d)
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/socialdb
+    driver-class-name: org.postgresql.Driver
+    username: social
+    password: social
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+app:
+  storage:
+    type: minio
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: social-media
+    public-url: http://localhost:9000

@@ -1,0 +1,36 @@
+# Mac dinh: CHAY NHE, khong can Docker (H2 file DB + luu file vao thu muc uploads/).
+# Muon dung Postgres + MinIO: chay voi profile "docker" (xem application-docker.yml).
+server:
+  port: 8080
+
+spring:
+  application:
+    name: social-app
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  datasource:
+    url: jdbc:h2:file:./data/socialdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: none          # schema do Flyway quan ly (db/migration)
+    open-in-view: false
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+
+app:
+  jwt:
+    # >= 32 ky tu. DOI GIA TRI NAY khi deploy that!
+    secret: change-me-please-use-a-long-random-secret-key-123456
+    expiration-ms: 86400000   # 24 gio
+  storage:
+    type: local               # local | minio
+    local-dir: ./uploads
